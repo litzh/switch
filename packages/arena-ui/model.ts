@@ -7,7 +7,8 @@ import {
 } from '@llmbench/engine/switchrun/duel/battle'
 import { arenas } from '@llmbench/engine/switchrun/duel/maps'
 import { FPS } from '@llmbench/engine/switchrun/game'
-import type { Race } from './Stage'
+
+export type Race = ReturnType<typeof replay>
 
 export const label = { Challenger: '参测', Racer: '竞速', Saboteur: '干扰', Tactician: '预判' }
 export const tactics = {

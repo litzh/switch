@@ -38,7 +38,7 @@ import {
   type World,
 } from '@llmbench/engine/switchrun/game'
 import Board from './Board'
-import { colors } from './paint'
+import { colors } from '@llmbench/arena-ui/paint'
 import './editor.css'
 
 const tools = [

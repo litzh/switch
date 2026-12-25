@@ -1,5 +1,5 @@
 import { useEffect, useRef, type PointerEventHandler } from 'react'
-import { painter, TILE, type View } from './paint'
+import { painter, TILE, type View } from '@llmbench/arena-ui/paint'
 import type { World, State } from '@llmbench/engine/switchrun/game'
 
 type BoardProps = View & {

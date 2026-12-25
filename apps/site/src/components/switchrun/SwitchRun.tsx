@@ -57,7 +57,7 @@ import { decodeMapPackage, zipLimit } from '@llmbench/engine/switchrun/map-packa
 import SolverPanel, { useMatchup, useTrials, type RouteChoice } from './SolverPanel'
 import { PlaybackInfo, saveBest, loadBest, playbackRates } from './PlaybackInfo'
 import { solutions, sprint } from '@llmbench/engine/switchrun/solutions'
-import { colors } from './paint'
+import { colors } from '@llmbench/arena-ui/paint'
 import Board from './Board'
 import Editor, { blankMap } from './Editor'
 

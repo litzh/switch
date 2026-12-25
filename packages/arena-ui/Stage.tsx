@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { painter, TILE, colors } from '../switchrun/paint'
+import { painter, TILE, colors } from './paint.ts'
 import { UNIT, PLAYER_WIDTH, FPS } from '@llmbench/engine/switchrun/game'
-import { RESPAWN, sides, type replay } from '@llmbench/engine/switchrun/duel/battle'
+import { RESPAWN, sides } from '@llmbench/engine/switchrun/duel/battle'
+import type { Race } from './model.ts'
 
-export type Race = ReturnType<typeof replay>
 const accents = ['#73f7dc', '#ffd063']
 const px = (value: number) => Math.round((value * TILE) / UNIT)
 
