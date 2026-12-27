@@ -1,0 +1,95 @@
+.sr-board {
+  background: #111329;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.sr-board canvas {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.sr-trace input[type='range'] {
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+}
+.sr-trace {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line, #ced3df);
+}
+:where(.sr-trace) :where(.sr-line, .sr-links, button, label) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:where(.sr-trace) :where(.sr-line, .sr-links) {
+  flex-wrap: wrap;
+}
+:where(.sr-trace) :where(.sr-line) {
+  justify-content: space-between;
+  margin: 20px 0 14px;
+}
+:where(.sr-trace) :where(button, select) {
+  font: inherit;
+  border: 1px solid var(--line, #ced3df);
+  color: inherit;
+  background: var(--panel, transparent);
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 7px 10px;
+}
+:where(.sr-trace) :where(button:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+:where(.sr-trace) :where(svg) {
+  width: 16px;
+  height: 16px;
+}
+.sr-trace-state,
+.sr-trace .position,
+.sr-trace-keys,
+.sr-trace-events {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.sr-trace-state,
+.sr-trace .position {
+  flex-wrap: wrap;
+  gap: 8px 15px;
+}
+.sr-trace-state {
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--soft, #8391ad1c);
+}
+.sr-trace-keys kbd {
+  background: var(--panel, transparent);
+  padding: 4px 9px;
+  border: 1px solid var(--line, #ced3df);
+  border-radius: 6px;
+  color: var(--muted, inherit);
+}
+.sr-trace-keys .active,
+.sr-trace-events button[aria-pressed='true'] {
+  background: var(--cta, #3257bf);
+  color: white;
+}
+.sr-trace-events {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.sr-trace-events button {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.sr-board:focus-visible {
+  outline: 2px solid var(--accent, #477bea);
+  outline-offset: 3px;
+}

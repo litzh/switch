@@ -1,0 +1,158 @@
+{
+  "name": "switch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Switch 开关游戏 · Run 横版闯关、地图编辑、AI 对战与回放",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./run": {
+      "types": "./dist/run/index.d.ts",
+      "default": "./dist/run/index.js"
+    },
+    "./run/game": {
+      "types": "./dist/run/game.d.ts",
+      "default": "./dist/run/game.js"
+    },
+    "./run/sdk": {
+      "types": "./dist/run/sdk.d.ts",
+      "default": "./dist/run/sdk.js"
+    },
+    "./run/judge": {
+      "types": "./dist/run/judge.d.ts",
+      "default": "./dist/run/judge.js"
+    },
+    "./run/publish": {
+      "types": "./dist/run/publish.d.ts",
+      "default": "./dist/run/publish.js"
+    },
+    "./run/baselines": {
+      "types": "./dist/run/baselines.d.ts",
+      "default": "./dist/run/baselines.js"
+    },
+    "./run/levels": {
+      "types": "./dist/run/levels.d.ts",
+      "default": "./dist/run/levels.js"
+    },
+    "./run/solutions": {
+      "types": "./dist/run/solutions.d.ts",
+      "default": "./dist/run/solutions.js"
+    },
+    "./run/benchmarks/sprint": {
+      "types": "./dist/run/benchmarks/sprint.d.ts",
+      "default": "./dist/run/benchmarks/sprint.js"
+    },
+    "./run/benchmarks/beam": {
+      "types": "./dist/run/benchmarks/beam.d.ts",
+      "default": "./dist/run/benchmarks/beam.js"
+    },
+    "./run/benchmarks/explore": {
+      "types": "./dist/run/benchmarks/explore.d.ts",
+      "default": "./dist/run/benchmarks/explore.js"
+    },
+    "./run/duel": {
+      "types": "./dist/run/duel/index.d.ts",
+      "default": "./dist/run/duel/index.js"
+    },
+    "./run/duel/agents": {
+      "types": "./dist/run/duel/agents.d.ts",
+      "default": "./dist/run/duel/agents.js"
+    },
+    "./run/duel/battle": {
+      "types": "./dist/run/duel/battle.d.ts",
+      "default": "./dist/run/duel/battle.js"
+    },
+    "./run/duel/maps": {
+      "types": "./dist/run/duel/maps.d.ts",
+      "default": "./dist/run/duel/maps.js"
+    },
+    "./run/check": {
+      "types": "./dist/run/check.d.ts",
+      "default": "./dist/run/check.js"
+    },
+    "./run/map-package": {
+      "types": "./dist/run/map-package.d.ts",
+      "default": "./dist/run/map-package.js"
+    },
+    "./run/replay": {
+      "types": "./dist/run/replay.d.ts",
+      "default": "./dist/run/replay.js"
+    },
+    "./run/resources": {
+      "types": "./dist/run/resources.d.ts",
+      "default": "./dist/run/resources.js"
+    },
+    "./run/runner": {
+      "types": "./dist/run/runner/index.d.ts",
+      "default": "./dist/run/runner/index.js"
+    },
+    "./run/runner/browser": {
+      "types": "./dist/run/runner/browser.d.ts",
+      "default": "./dist/run/runner/browser.js"
+    },
+    "./run/runner/node": {
+      "types": "./dist/run/runner/node.d.ts",
+      "default": "./dist/run/runner/node.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "default": "./dist/ui/index.js"
+    },
+    "./ui/paint": {
+      "types": "./dist/ui/arena/paint.d.ts",
+      "default": "./dist/ui/arena/paint.js"
+    },
+    "./ui/arena": {
+      "types": "./dist/ui/arena/index.d.ts",
+      "default": "./dist/ui/arena/index.js"
+    },
+    "./ui/run.css": "./dist/ui/run.css",
+    "./ui/trace.css": "./dist/ui/trace.css",
+    "./ui/arena.css": "./dist/ui/arena.css",
+    "./package.json": "./package.json",
+    "./build": "./tools/build.mjs"
+  },
+  "bin": {
+    "switch-game": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "tools/build.mjs",
+    "examples"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "npm run build && tsc -p tsconfig.check.json",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.ts",
+    "dev": "npm run build && vite apps/web",
+    "build:web": "npm run build && vite build apps/web",
+    "test:web": "npm run build && playwright test --config apps/web/playwright.config.ts",
+    "play": "node dist/cli/index.js run"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "lucide-react": "0.577.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "8.4.4"
+  }
+}

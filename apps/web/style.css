@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  background: #0e1017;
+}
+.switch-run .arena-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+  text-decoration: none;
+  padding: 0 10px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.switch-run .arena-link:hover {
+  background: #ffffff0d;
+}
+.switch-arena {
+  min-height: 100dvh;
+  display: flow-root;
+}
+.switch-arena .setup {
+  display: grid;
+  gap: 20px;
+  padding: 22px;
+  label {
+    justify-content: space-between;
+    font-weight: 600;
+  }
+  select {
+    max-width: 72%;
+    color: #f5f5fc;
+  }
+  p {
+    color: var(--sub);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+  }
+  .run-race {
+    background: var(--amber);
+    color: #141720;
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: 700;
+  }
+  .replay-links {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .replay-links label {
+    position: relative;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    cursor: pointer;
+  }
+  .replay-links label:focus-within {
+    outline: 2px solid var(--amber);
+  }
+  .replay-links :is(button, label):hover {
+    color: var(--amber);
+  }
+  p[role='alert'] {
+    color: #ffa897;
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .switch-arena .top {
+    padding-bottom: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .switch-run .arena-link {
+    padding: 0 7px;
+  }
+}
