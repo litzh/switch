@@ -1,0 +1,158 @@
+/* 棋盘格始终是地面投影，景物按行从后向前遮挡。 */
+.top .view-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.top .view-toggle[aria-pressed=true] { color: var(--purple); background: var(--lilac) }
+@media (max-width: 1000px) {
+  .top .view-toggle { width: 34px; padding: 0 }
+  .top .view-toggle span { display: none }
+}
+@media (max-width: 350px) {
+  .top .view-toggle { width: 28px; height: 28px }
+  .top .brand { font-size: 19px }
+  .top .help svg { display: none }
+}
+
+.field .board.raised {
+  --stone-height: 34%;
+  --brick-rise: 23;
+  --cover: 0%;
+  --rise-time: 165ms cubic-bezier(.2,.75,.35,1.1);
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 6px;
+  background: #30334f;
+  box-shadow: 0 2px 0 3px #191a30, 0 5px 0 3px #121326, 0 12px 17px #111123a1;
+}
+.raised [data-front=wall] { --cover: var(--stone-height) }
+.raised [data-front=brick] { --cover: calc(var(--brick-rise) * 1% - 4%) }
+.raised > .cell {
+  isolation: isolate;
+  background: linear-gradient(140deg, #ffffff03, #0000110d);
+  box-shadow: inset 0 0 0 .55px #24263f;
+}
+.raised .cell > .brick, .raised .cell > svg, .color-brick[data-solid=true] .block-top { pointer-events: auto }
+.raised .cell > .ground::after {
+  top: calc(46% - var(--cover) / 2);
+  background: #535775;
+}
+
+/* 固定墙。侧面一直落到原网格的前缘，同高相邻的墙会自然挡住它。 */
+.raised .cell > .brick {
+  top: calc(-1 * var(--stone-height));
+  height: calc(100% + var(--stone-height));
+  border-radius: 12% / 11%;
+  background: linear-gradient(90deg,#333653,#4c5074 9%,#45496c 80%,#343655);
+  box-shadow: inset 0 0 0 max(.8px,2cqw) #252641, inset 0 -6cqh #313451, 0 6cqh 7cqh #12142b80;
+}
+.raised .brick::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100cqh;
+  border-radius: 12% / 14%;
+  background: linear-gradient(155deg,#8086af,#696e98 60%,#636890);
+  box-shadow: inset 0 0 0 max(.85px,1.9cqw) #343755,
+    inset 0 5cqh #a3a9ce, inset 3cqw 0 #8c93bb, inset -3cqw -4cqh #555b81,
+    0 3cqh 3cqh #22264554;
+}
+
+/* 虚影、前立面与顶面共用同一落脚区域。开关只改变各面的高度与显隐。 */
+.raised .color-brick {
+  inset: 4% 4% calc(4% + var(--cover) * .75);
+  transition: bottom var(--rise-time);
+}
+.color-brick > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 14cqw;
+}
+.color-brick .footprint {
+  bottom: calc(var(--cover) * .25);
+  background: color-mix(in srgb, var(--face) 15%, transparent);
+  border: max(1.25px,4cqw) dashed var(--face);
+  transition: opacity .1s;
+}
+.color-brick .block-side, .color-brick .block-top {
+  opacity: 0;
+  transition: opacity .1s, transform var(--rise-time);
+}
+.color-brick .block-side {
+  background: linear-gradient(90deg,#1c0e3445,transparent 12% 85%,#23082254), var(--shade);
+  box-shadow: inset 0 -4cqh #18082540, 0 5cqh 6cqh #1112258c;
+}
+.color-brick .block-top {
+  background: linear-gradient(133deg,transparent 24%,#fff3 24% 37%,transparent 37% 73%,#ffffff26 73% 80%,transparent 80%),
+    linear-gradient(#ffffff0d,#ffffff00),var(--face);
+  box-shadow: inset 0 0 0 max(1px,2cqw) var(--face), inset 0 0 0 max(1.8px,5cqw) var(--edge), 0 3cqh 2cqh #280f2430;
+}
+.color-brick .block-top::after {
+  content: "";
+  position: absolute;
+  left: 10%; top: 12%; width: 23%; height: 11%;
+  border: 3cqw solid #fffc;
+  border-width: 3cqw 0 0 3cqw;
+  border-radius: 6cqw 0 0;
+}
+.color-brick[data-solid=true] .footprint { opacity: 0 }
+.color-brick[data-solid=true] .block-side, .color-brick[data-solid=true] .block-top { opacity: 1 }
+.color-brick[data-solid=true] .block-top { transform: translateY(calc(-1cqh * var(--brick-rise))) }
+
+/* 开关和旗帜留出前景墙的遮挡区。 */
+.raised .cell > svg {
+  top: calc(-7% - var(--cover) * .85);
+  height: 105%;
+  transition: top var(--rise-time);
+}
+.raised .cell.exit > svg { top: calc(-20% - var(--cover) * .65); height: 117% }
+.raised .cell > .spawn { top: calc(16% - var(--cover) / 2); height: 60% }
+.raised .trail { z-index: 1 }
+.raised .player {
+  --feet: calc(69% - var(--cover) * .36);
+  z-index: 2;
+  filter: none;
+}
+.raised .player.on-release { --feet: calc(65% - var(--cover) * .72) }
+.raised .player.on-brick { --feet: calc(66% - var(--cover) * .36 - var(--brick-rise) * 1%) }
+.raised .player svg {
+  position: absolute;
+  width: 84%;
+  height: 100%;
+  left: 8%;
+  top: calc(var(--feet) - 88%);
+  transition: top var(--rise-time);
+  animation: none;
+  filter: drop-shadow(0 1px 1px #19143355);
+}
+.raised .player .foot-shadow { display: none }
+.raised .player.on-brick svg {
+  transform-origin: 50% 88%;
+  animation: rise-with-brick .24s ease-out;
+}
+@keyframes rise-with-brick {
+  48% { transform: translateY(-10%) }
+  78% { transform: scale(1.03,.96) }
+}
+.raised .player::before {
+  content: "";
+  position: absolute;
+  width: 64%;
+  height: 21%;
+  left: 18%;
+  top: calc(var(--feet) - 10%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #100b27b3 0 30%, #100b2780 49%, transparent 72%);
+  transition: top var(--rise-time);
+}
+.blocked .raised .player svg { animation: bump .16s ease-in-out }
+@media (prefers-reduced-motion: reduce) {
+  .raised .player::before { transition: none }
+}

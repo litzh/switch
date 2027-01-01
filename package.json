@@ -2,7 +2,7 @@
   "name": "switch",
   "version": "0.1.0",
   "private": true,
-  "description": "Switch 开关游戏 · Run 横版闯关、地图编辑、AI 对战与回放",
+  "description": "Switch 开关游戏 · Run 横版闯关与 Maze 平面迷宫",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -11,6 +11,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./maze": {
+      "types": "./dist/maze/index.d.ts",
+      "default": "./dist/maze/index.js"
     },
     "./run": {
       "types": "./dist/run/index.d.ts",
@@ -134,6 +138,7 @@
     "test": "npm run build && node --test --test-concurrency=1 tests/*.test.ts",
     "dev": "npm run build && vite apps/web",
     "build:web": "npm run build && vite build apps/web",
+    "build:maze": "npm run build && node tools/maze-offline.mjs",
     "test:web": "npm run build && playwright test --config apps/web/playwright.config.ts",
     "play": "node dist/cli/index.js run"
   },
